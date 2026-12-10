@@ -10,21 +10,21 @@ Mốc trước đó đã hết 5 lỗi biên dịch. Log Windows và 77 XML ghi 
 
 | ID | Mức | Bằng chứng | Vấn đề | Đợt chính |
 |---|---|---|---|---|
-| L01 | P0 | Giả lập | Kho nhận đối tượng thay vì mảng | CODE0085 |
-| L02 | P0 | Đọc mã | Sai tên trường và thiếu thông tin SKU | CODE0085 |
-| L03 | P0 | Giả lập | Thiết bị có sẵn nhưng Staff nhận mảng rỗng | CODE0085 |
-| L04 | P0 | Giả lập | Mất khóa dòng hàng khi PREPARE | CODE0086 |
-| L05 | P0 | Đọc mã | Đơn nhận tại quầy bị chọn nhầm hành động giao vận | CODE0086 |
-| L06 | P0 | Đọc mã | Đơn chỉ có phụ kiện bị yêu cầu IMEI | CODE0086 |
-| L07 | P0 | Cần SQL | AuditLog chưa thấy cấp khóa chính | CODE0084 |
-| L08 | P1 | Đọc mã | Trang chi tiết không có nguồn ảnh QR | CODE0087 |
-| L09 | P0 | Cần SQL | Chưa tìm thấy đường ghi thực thu COD online | CODE0087 |
-| L10 | P1 | Đọc mã | Nhánh gọi lại QR không đạt như mô tả | CODE0087 |
-| L11 | P0 | Cần SQL | Điều kiện xác nhận đơn hủy không thống nhất | CODE0087 |
-| L12 | P1 | Đọc mã | Chưa nối thao tác báo chuyển khoản và hàng đợi | CODE0087 |
-| L13 | P1 | Giả lập | Lịch sử đơn hiển thị sai tổng tiền | CODE0086 |
-| L14 | P1 | Giả lập | Chi tiết đơn mất phí và cờ nghiệp vụ | CODE0086 |
-| L15 | P1 | Đọc mã | Lọc nhầm trạng thái đơn và giao nhận | CODE0086 |
+| L01 | P0 | Đã sửa; unit FE pass, HTTP chưa chạy | Kho nhận đối tượng thay vì mảng | CODE0085 |
+| L02 | P0 | Đã sửa; adapter/unit pass, SQL UI chưa chạy | Sai tên trường và thiếu thông tin SKU | CODE0085 |
+| L03 | P0 | Đã sửa; unit trang 2/403 pass, HTTP chưa chạy | Thiết bị có sẵn nhưng Staff nhận mảng rỗng | CODE0085 |
+| L04 | P0 | Đã sửa; Maven/Node unit đạt | Mất khóa dòng hàng khi PREPARE | CODE0086 |
+| L05 | P0 | Đã sửa; Maven unit + mapper đạt | Đơn nhận tại quầy bị chọn nhầm hành động giao vận | CODE0086 |
+| L06 | P0 | Đã sửa; Maven unit + Node matrix đạt | Đơn chỉ có phụ kiện bị yêu cầu IMEI | CODE0086 |
+| L07 | P0 | Đã sửa; unit và SQL TEST đạt | AuditLog thiếu cấp khóa chính | CODE0084 |
+| L08 | P1 | Đã sửa; JUnit QR config + Vite; UI HTTP chưa chạy | Trang chi tiết không có nguồn ảnh QR | CODE0087 |
+| L09 | P0 | Đã thêm service/API và unit; SQL/HTTP chưa chạy | Chưa tìm thấy đường ghi thực thu COD online | CODE0087 |
+| L10 | P1 | Đã thêm replay cùng bằng chứng; unit; HTTP/concurrency chưa chạy | Nhánh gọi lại QR không đạt như mô tả | CODE0087 |
+| L11 | P0 | Service khóa đơn và từ chối CANCELLED; unit; SQL/HTTP chưa chạy | Điều kiện xác nhận đơn hủy không thống nhất | CODE0087 |
+| L12 | P1 | Đã nối nút và hàng đợi; Maven/Vite; browser/API chưa chạy | Chưa nối thao tác báo chuyển khoản và hàng đợi | CODE0087 |
+| L13 | P1 | Đã sửa; Maven/Node mapper đạt | Lịch sử đơn hiển thị sai tổng tiền | CODE0086 |
+| L14 | P1 | Đã sửa; Maven/Node mapper đạt | Chi tiết đơn mất phí và cờ nghiệp vụ | CODE0086 |
+| L15 | P1 | Đã sửa; Node filter/page contract đạt | Lọc nhầm trạng thái đơn và giao nhận | CODE0086 |
 
 ## Vị trí mã nguồn
 
@@ -67,6 +67,8 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 
 **Hướng xử lý và kiểm tra lại** — Tách mảng và metadata theo endpoint. Thử trang rỗng, một dòng, hơn 20 dòng, trang cuối và phản hồi sai cấu trúc. Không biến lỗi API thành danh sách rỗng thành công.
 
+**Kết quả CODE0085** — FE đọc đầy đủ `rows/page/size/total` cho endpoint kho và Spring `Page` riêng cho movements. Đã thêm kiểm tra trang 1-based, số dòng và total ổn định; unit test trang rỗng, sai metadata và nhiều trang đạt. Chưa chạy HTTP trên database có dữ liệu.
+
 ### L02 · Sai tên trường và thiếu thông tin SKU
 
 **P0 · Đọc mã · CODE0085**
@@ -79,6 +81,8 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 
 **Hướng xử lý và kiểm tra lại** — Ánh xạ bốn trường theo thứ tự trên. Lấy mã SKU từ nguồn danh mục được phép hoặc bổ sung DTO. Với variantId=1 và 10/2/8 phải hiện đúng 10/2/8 và chọn đúng biến thể. Phân biệt tổng trang với tổng toàn kho.
 
+**Kết quả CODE0085** — Adapter nạp SKU/tên biến thể từ `ProductVariant`; thiếu catalog hoặc SKU thì fail-closed. FE giữ mapping `onHand/reserved/available` sang tổng kho và không tạo SKU giả/đổi số thiếu thành 0. Adapter/unit test kiểm case 10/2/8 và metadata thiếu đạt; TC-INV-01 trên UI/SQL chưa chạy.
+
 ### L03 · Thiết bị có sẵn nhưng Staff nhận mảng rỗng
 
 **P0 · Giả lập · CODE0085**
@@ -90,6 +94,8 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 **Ảnh hưởng** — Không tìm được IMEI. API còn kiểm vai trò và WAREHOUSE_VIEW, trong khi thao tác chuẩn bị cần ORDER_MANAGE. Thiếu quyền có thể bị hiểu nhầm là hết hàng.
 
 **Hướng xử lý và kiểm tra lại** — Dùng chung bộ đọc trang kho. Thử thiết bị ở trang 2, sai variant, đã được gán, không đủ quyền. Phân biệt 403 và hết hàng. Không tự cấp quyền kho cho mọi nhân viên.
+
+**Kết quả CODE0085** — `orderApi.devices`, `operationsApi.devices/allDevices` tải các trang theo lô nhỏ; test xác nhận IMEI AVAILABLE ở trang 2 được giữ. Controller test xác nhận thiếu quyền trả 403, không gọi service và không thành công với mảng rỗng. Không tự cấp `WAREHOUSE_VIEW`; HTTP theo tài khoản Staff thật chưa chạy.
 
 ### L04 · Mất khóa dòng hàng khi PREPARE
 
@@ -129,7 +135,7 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 
 ### L07 · AuditLog chưa thấy cấp khóa chính
 
-**P0 · Cần SQL · CODE0084**
+**P0 · Đã sửa và xác minh · CODE0084 · 10/12/2026**
 
 **Vị trí** — AuditLog.java:17–24 → StaffOrderConfirmServiceImpl.java:49–59 và PaymentReconciliationServiceImpl.java:93–105 → database/sqlserver/00_CODE0083_SETUP_DEV.sql:483–494
 
@@ -138,6 +144,19 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 **Ảnh hưởng** — Có nguy cơ lỗi persist hoặc save và rollback cả xác nhận COD lẫn QR. Maven xanh chưa chứng minh commit được.
 
 **Hướng xử lý và kiểm tra lại** — Kiểm schema đang chạy và generator hiện hữu. Nếu thiếu, dùng cơ chế cấp ID an toàn đồng thời tương thích dữ liệu cũ. Không dùng MAX+1 không khóa. Thử hai giao dịch song song, đúng actor/target, không trùng ID. Ép lỗi ghi log trên TEST và kiểm rollback.
+
+**Thực trạng sau CODE0084** —
+- Nguyên nhân đã xác nhận: DDL dùng `BIGINT NOT NULL`, không IDENTITY; entity thiếu cách cấp ID; cả hai dịch vụ ghi log chưa gán ID.
+- Đã thêm `AUDIT_LOG -> Seq_AuditLog_Id` vào `IdSequence.java`.
+- `StaffOrderConfirmServiceImpl` và `PaymentReconciliationServiceImpl` đều cấp ID trước khi lưu/persist.
+- Thêm `08_CODE0084_AUDIT_LOG_SEQUENCE_DEV.sql` và `_TEST.sql`; setup DEV/TEST mới cũng tạo `Seq_AuditLog_Id`.
+- Bổ sung test unit cho ID, actor, target và nhánh cờ tắt.
+- Maven JDK 21 mới: 275 test, 0 failure, 0 error, 0 skipped.
+- Đã chạy migration additive trên `Cyberphone_DATN_CODE0083` qua MSSQLSERVER02.
+- Backend khởi động thành công với JPA/Hikari/Hibernate và `ddl-auto=validate`.
+- SQL trực tiếp cấp 100 giá trị sequence; 100 giá trị khác nhau.
+- Transaction insert AuditLog chạy rồi rollback; không để lại dòng `CODE0084_SQL_ROLLBACK`.
+- Chưa thử hai HTTP nghiệp vụ đồng thời end-to-end; unit test và SQL sequence/concurrency cốt lõi đã có bằng chứng.
 
 ### L08 · Trang chi tiết không có nguồn ảnh QR
 
@@ -237,4 +256,56 @@ Số dòng theo Fixed_2, ưu tiên tìm theo tên hàm khi code đã đổi. Đ�
 
 ## Cấu hình dùng chung, ngoài 15 mục
 
-Đọc backend/src/main/resources/application.properties, application-local.properties, scripts/start-backend.ps1 và backend/tools/run_backend_validation.ps1. Profile local có checkout-writes-enabled, payment-report-enabled và payment-reconcile-enabled bật. Chưa thấy local bật order-confirm-enabled, fulfillment-writes-enabled, stock-transitions-enabled hoặc community-writes-enabled. Môi trường có thể ghi đè. Phải xác minh profile và từng cờ lúc chạy. Không coi mọi 503 là lỗi. Giữ ca đánh giá tắt cờ cho TC-REV-01.
+Đọc backend/src/main/resources/application.properties, application-local.properties, scripts/start-backend.ps1 và backend/tools/run_backend_validation.ps1. Profile local bật checkout, order-confirm, payment-report và payment-reconcile; fulfillment, stock-transitions và community vẫn tắt. Launcher local hiện kích hoạt profile này khi không có profile tường minh. Môi trường có thể ghi đè. Không coi mọi 503 là lỗi. Giữ ca đánh giá tắt cờ cho TC-REV-01.
+
+### Trạng thái CODE0084 sau rà soát — L07
+
+`AuditLog.id` là `BIGINT` không identity; hiện cấp ID bằng SQL Server sequence trong cả hai luồng ghi. Unit test đạt và DEV metadata read-only xác nhận sequence tồn tại. Tuy nhiên, SQL Server TEST từ chối đăng nhập cho Windows principal hiện tại. Chưa tái thực hiện ghi/rollback/đồng thời, nên trạng thái SQL runtime trong bảng trên là lịch sử nhật ký chứ không phải kết quả được lặp lại ở lượt rà soát này.
+
+### Kết quả SQL TEST sau khi database được cấp quyền — 10/12/2026
+
+- Chạy lại migration `08_CODE0084_AUDIT_LOG_SEQUENCE_TEST.sql` trên `Cyberphone_DATN_CODE0083_TEST`; script hoàn tất idempotent và không reset sequence.
+- Insert AuditLog trong transaction rồi rollback: `ROLLBACK_REMAINS=0`.
+- 24 phiên SQL đồng thời cùng cấp sequence, insert AuditLog, giữ transaction ngắn rồi rollback: 24/24 kết quả thành công, 24 ID phân biệt, không còn dòng test.
+- Transaction riêng tạo actor thử nghiệm bị vô hiệu hóa và AuditLog có actor/action/target/old_value/new_value; truy vấn trong transaction khớp đủ trường, rollback để lại 0 actor và 0 AuditLog.
+- Kết hợp với unit test Staff và PaymentReconciliation xác nhận actor/action/target được thiết lập ở hai service. Chưa chạy HTTP/JWT/CSRF; đây không phải E2E.
+- L07 đạt nghiệm thu CODE0084 ở cấp unit + SQL Server TEST.
+
+## Bổ sung xác minh CODE0085 — 10/12/2026
+
+Fixture trên Cyberphone_DATN_CODE0083_TEST xác nhận SKU C0085-TEST-001 tồn 10/2/8, 51 IMEI tổng hợp và hàng thứ 51 AVAILABLE; supplier, receipt, movement có marker; actor DISABLED, không role. Chạy lại script không insert. Unit/controller và FE contract đạt shape/page2/403 boundary, nhưng không phải HTTP/JWT/CSRF. Backend/UI chưa chạy vì thiếu env DB/JWT và không có backend listening. TC-INV-01/UC26 chưa nghiệm thu; L01–L03 chỉ đóng hoàn toàn sau HTTP/UI.
+
+Thử gọi API 127.0.0.1:8080 và UI 127.0.0.1:5173 đều thất bại kết nối (curl exit 7). Auto-review từ chối chạy launcher/preflight vì luồng có thể nạp cấu hình private DB/JWT chưa xác nhận database TEST; đây là chặn môi trường, không phải lỗi HTTP nghiệp vụ.
+
+## Tiến độ CODE0086 — 10/12/2026
+
+- L04: Staff line trả cả orderItem id và variantId; FE gửi `orderItemId` đúng và giữ cùng ID cho retry PREPARING. Maven service test và Node contract đạt.
+- L05: Staff OrderData có fulfillmentMethod từ SalesOrder. UI chỉ hiện READY_FOR_PICKUP cho PICKUP, HANDOVER cho DELIVERY; method thiếu/khác bị cảnh báo và không tạo action giao vận sai.
+- L06: DTO có productType nạp theo batch từ ProductVariant/Product. PREPARE chỉ gán thiết bị cho IPHONE; accessory-only được gửi assignments rỗng; mixed chỉ gán phone. Metadata thiếu/sai hoặc thiếu IMEI thì fail-closed. Backend giữ kiểm tra reservation/SKU/assignment.
+- L13: Order history chuẩn hóa grandTotal thành total; thiếu/âm/không hữu hạn thì báo lỗi, còn total=0 hợp lệ.
+- L14: Detail giữ shippingFee, fulfillmentMethod, cancel/payment/review flags và payment timestamps. Line trả id OrderItem riêng với variantId thật; không thay tiền thiếu bằng 0.
+- L15: Tách order/fulfillment/payment filter; staff list lấy đủ Spring Page. Unit FE lọc đúng order thứ 51.
+- Maven 283/283, FE order adapters 7/7, Vite build/static checks đạt. Chưa có HTTP/UI thật; CODE0085 được người dùng cho phép hoãn, không đánh dấu L01–L03 nghiệm thu. CODE0086 tiếp tục tới khi rà xong ma trận/UI của đợt.
+
+
+## Tiến độ CODE0087 — 10/12/2026
+
+- L08–L12 đã được triển khai ở mã nguồn. COD thực thu ghi PaymentTransaction + AuditLog và cập nhật PAID trong cùng transaction; khóa SalesOrder chống request đồng thời ở service. Handover không gọi lại transition tồn kho.
+- QR chỉ cho đối soát đơn PENDING/NOT_STARTED; CANCELLED bị từ chối. Retry cùng evidence trả giao dịch cũ, evidence khác bị 409. Customer report retry giữ timestamp/deadline ban đầu. Queue chỉ chứa đơn PENDING đã được khách báo.
+- Test: Maven 289/289 (unit/mock), Node 16/16, Vite build pass, source contract 37 controller/100 mapping/21 UI contract pass.
+- Chưa xác minh HTTP/JWT/CSRF, JPA/SQL transaction rollback/concurrency, COD delivery/pickup bằng tài khoản TEST, QR trong browser hoặc SQL đối chiếu SalesOrder/PaymentTransaction/AuditLog/inventory. Không đánh dấu TC-ORD-02/03, TC-CHK-04, TC-PAY-01, TC-UI-QR-01 Pass.
+## Kiểm tra lại CODE0085–CODE0086 — 10/12/2026
+
+Maven JDK 21 đạt 289/289; Node order/warehouse đạt 16/16; API contract audit source-only đạt. Fixture TEST xác nhận 10/2/8 bằng SELECT. HTTP hiện chỉ thấy DEV UI 5173 (200) và unauthenticated DEV API 8080 (403); TEST 5174/8081 không chạy do thiếu `config/backend.test.local.env`. Do đó lỗi CODE0085 chưa được nghiệm thu HTTP/UI và các ca Staff/order CODE0086 chưa được kiểm chứng HTTP/UI/SQL. Unit/mock pass không thay thế hai mức xác minh này.
+### Cập nhật điều kiện chạy HTTP TEST — 10/12/2026
+
+Windows authentication đọc được database TEST, nhưng launcher yêu cầu SQL login và cặp JWT riêng. Auto-review đã từ chối tạo login ứng dụng với quyền đọc/ghi/execute giới hạn ở TEST vì chưa có chấp thuận rõ cho cấp quyền lâu dài. Xác minh lại sau đó: không tồn tại login/env/key được đề xuất; không có thay đổi database. Các ca tích hợp CODE0085 và CODE0086 tiếp tục pending.
+
+## C?p nh?t b?ng ch?ng TEST CODE0085/CODE0086 ? 10/12/2026
+
+- **L01?L03 / CODE0085:** ki?m tra HTTP/UI ??t theo ti?u ch? phi?n n?y. SKU `C0085-TEST-001` tr? t?n v?t l? 10, gi? 2, kh? d?ng 8; trang thi?t b? tr? AVAILABLE t?i page=2,size=50 v? UI hi?n th? thi?t b? AVAILABLE; t?i kho?n CUSTOMER kh?ng c? `WAREHOUSE_VIEW` b? t? ch?i 403. Ca ??ng nh?p th?nh c?ng d?ng user TEST ho?t ??ng, kh?ng d?ng fixture DISABLED.
+- **L04?L06, L13?L15 / CODE0086:** ?? chu?n b? d? li?u v? test adapter 16/16. S?u ??n ma tr?n l? #1 ACCESSORY/PICKUP, #2 ACCESSORY/DELIVERY, #3 IPHONE/PICKUP, #4 IPHONE/DELIVERY, #5 mixed/PICKUP, #6 mixed/DELIVERY. SQL x?c nh?n order item IDs l?n l??t 1?8, phone lines l? 3,4,6,8; accessory lines l? 1,2,5,7. UI/source d?ng assignments ch? t? `orderItemId` phone.
+- **L?i runtime c?n m?:** GET staff detail tr? 200 v? API quy?n li?t k? `ORDER_MANAGE`, nh?ng POST confirm/fulfillment v?n tr? HTTP 403 tr?n user TEST ho?t ??ng. CSRF direct check qua proxy th?nh c?ng ? checkout preview; ch?a x?c ??nh ch?c 403 ??n t? filter/matcher hay controller gate. Kh?ng n?i CSRF/ph?n quy?n v? kh?ng ??nh d?u c?c transition Pass.
+- **SQL sau thao t?c:** do kh?ng transition ???c, SQL cho th?y order 1?3 CONFIRMED, 4?6 PENDING, fulfillment c? s?u NOT_STARTED, reservations ACTIVE, ch?a g?n IMEI v? ch?a xu?t kho. CODE86 phone/accessory inventory hi?n 10/4/6. ??y l? tr?ng th?i tr??c fulfillment, kh?ng ph?i k?t qu? sau thao t?c.
+- **Quy?n TEST:** application login ch? c? `db_datareader` + `db_datawriter` ? TEST; kh?ng db_owner/sysadmin/DEV; kh?ng EXECUTE ???c c?p. C?c grant nghi?p v? gi?i h?n v?o WAREHOUSE_VIEW, ORDER_VIEW/ORDER_MANAGE v? ORDER_CREATE theo role TEST.
+- **Ph?n ch?a x?c minh:** POST confirm/prepare/handover, PICKUP/DELIVERY k?t th?c, giao IMEI qua payload, ??i chi?u inventory sau transition, v? rollback/concurrency HTTP. CODE0086 ch?a ??ng.
