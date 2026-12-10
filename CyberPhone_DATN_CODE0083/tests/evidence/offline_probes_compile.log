@@ -1,2 +1,0 @@
-JDK21 offline probe compilation: real Java main 202 + test-only stubs 90 + probes 7
-exit_code=0
