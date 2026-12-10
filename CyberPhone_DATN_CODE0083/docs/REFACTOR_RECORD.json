@@ -1,0 +1,18 @@
+{
+  "source": "/mnt/data/T1_CyberPhone_V36_CODE0071_RUN_PROJECT",
+  "output": "/mnt/data/CyberPhone_DATN",
+  "package_old": "vn.cyberphone.v36",
+  "package_new": "cyberphone.com",
+  "renamed_directories": [
+    "package-root main: vn/cyberphone/v36 -> cyberphone/com",
+    "package-root test: vn/cyberphone/v36 -> cyberphone/com",
+    "directory backend/src/main/java/cyberphone/com/account/RestController -> backend/src/main/java/cyberphone/com/account/restController",
+    "directory backend/src/main/java/cyberphone/com/cart/RestController -> backend/src/main/java/cyberphone/com/cart/restController",
+    "directory backend/src/main/java/cyberphone/com/catalog/RestController -> backend/src/main/java/cyberphone/com/catalog/restController",
+    "directory backend/src/test/java/cyberphone/com/account/RestController -> backend/src/test/java/cyberphone/com/account/restController",
+    "directory backend/src/test/java/cyberphone/com/catalog/RestController -> backend/src/test/java/cyberphone/com/catalog/restController"
+  ],
+  "source_java_main": 202,
+  "source_java_tests": 67,
+  "timestamp_utc": "2026-11-21T06:40:17Z"
+}

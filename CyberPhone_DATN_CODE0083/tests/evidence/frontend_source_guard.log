@@ -1,0 +1,5 @@
+
+> cyberphone-datn-frontend@0.70.0 audit:source
+> node scripts/security-guard.mjs
+
+SOURCE GUARD PASS: 42 JavaScript/Vue source files; no V15 token storage, no unsafe HTML/absolute API, management permission gate present

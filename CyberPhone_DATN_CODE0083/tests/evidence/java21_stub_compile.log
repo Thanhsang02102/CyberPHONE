@@ -1,0 +1,8 @@
+Command: javac --release 21 ... (test-only stubs, NOT Maven/Spring)
+
+source_count=290
+real_main_count=202
+exit_code=0
+stdout:
+
+stderr:
