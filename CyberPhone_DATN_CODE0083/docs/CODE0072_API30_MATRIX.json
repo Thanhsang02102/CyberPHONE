@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "method": "POST",
+    "path": "/api/v1/auth/forgot-password",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_SMTP_REQUIRED_FOR_FORGOT_RESET"
+  },
+  {
+    "id": 2,
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 3,
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 4,
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 5,
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 6,
+    "method": "POST",
+    "path": "/api/v1/auth/reset-password",
+    "controller": [
+      "account/restController/S2AuthRestController.java"
+    ],
+    "status": "MAPPED_SMTP_REQUIRED_FOR_FORGOT_RESET"
+  },
+  {
+    "id": 7,
+    "method": "GET",
+    "path": "/api/v1/admin/roles",
+    "controller": [
+      "account/restController/S2AdminUserRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 8,
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "controller": [
+      "account/restController/S2AdminUserRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 9,
+    "method": "GET",
+    "path": "/api/v1/admin/users/{userId}",
+    "controller": [
+      "account/restController/S2AdminUserRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 10,
+    "method": "PUT",
+    "path": "/api/v1/admin/users/{userId}/roles",
+    "controller": [
+      "account/restController/S2AdminUserRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 11,
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/{userId}/status",
+    "controller": [
+      "account/restController/S2AdminUserRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 12,
+    "method": "GET",
+    "path": "/api/v1/categories",
+    "controller": [
+      "catalog/restController/PublicCategoryRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 13,
+    "method": "POST",
+    "path": "/api/v1/management/categories",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 14,
+    "method": "PATCH",
+    "path": "/api/v1/management/categories/{id}",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 15,
+    "method": "DELETE",
+    "path": "/api/v1/management/images/{imageId}",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 16,
+    "method": "PATCH",
+    "path": "/api/v1/management/images/{imageId}",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 17,
+    "method": "POST",
+    "path": "/api/v1/management/products",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 18,
+    "method": "PATCH",
+    "path": "/api/v1/management/products/{id}",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 19,
+    "method": "POST",
+    "path": "/api/v1/management/products/{id}/images",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 20,
+    "method": "POST",
+    "path": "/api/v1/management/products/{id}/variants",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 21,
+    "method": "PATCH",
+    "path": "/api/v1/management/variants/{variantId}",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 22,
+    "method": "PUT",
+    "path": "/api/v1/management/variants/{variantId}/attributes",
+    "controller": [
+      "catalog/restController/S2CatalogManagementRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 23,
+    "method": "GET",
+    "path": "/api/v1/me",
+    "controller": [
+      "account/restController/MeProfileRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 24,
+    "method": "PATCH",
+    "path": "/api/v1/me",
+    "controller": [
+      "account/restController/S2SelfProfileUpdateRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 25,
+    "method": "GET",
+    "path": "/api/v1/me/cart",
+    "controller": [
+      "cart/restController/SelfCartReadRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 26,
+    "method": "DELETE",
+    "path": "/api/v1/me/cart/items/{variantId}",
+    "controller": [
+      "cart/restController/SelfCartDeleteRestController.java"
+    ],
+    "status": "MAPPED_BUT_SECURITY_DENY_ALL"
+  },
+  {
+    "id": 27,
+    "method": "PUT",
+    "path": "/api/v1/me/cart/items/{variantId}",
+    "controller": [
+      "cart/restController/SelfCartPutRestController.java"
+    ],
+    "status": "MAPPED_BUT_SECURITY_DENY_ALL"
+  },
+  {
+    "id": 28,
+    "method": "GET",
+    "path": "/api/v1/products",
+    "controller": [
+      "catalog/restController/PublicProductListRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 29,
+    "method": "GET",
+    "path": "/api/v1/products/{productId}",
+    "controller": [
+      "catalog/restController/PublicProductDetailRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  },
+  {
+    "id": 30,
+    "method": "GET",
+    "path": "/api/v1/variants/{variantId}",
+    "controller": [
+      "catalog/restController/PublicVariantRestController.java"
+    ],
+    "status": "MAPPED_CANDIDATE_NOT_HTTP_TESTED"
+  }
+]

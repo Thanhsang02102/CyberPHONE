@@ -1,0 +1,524 @@
+
+> cyberphone-datn-frontend@0.70.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: V3.6 prefix only and no external override
+ok 1 - V3.6 prefix only and no external override
+  ---
+  duration_ms: 1.037537
+  type: 'test'
+  ...
+# Subtest: identifiers are bounded and strictly positive
+ok 2 - identifiers are bounded and strictly positive
+  ---
+  duration_ms: 0.32585
+  type: 'test'
+  ...
+# Subtest: API paths do not accept traversal or origins
+ok 3 - API paths do not accept traversal or origins
+  ---
+  duration_ms: 1.767993
+  type: 'test'
+  ...
+# Subtest: catalog query uses backend 1-based bounds
+ok 4 - catalog query uses backend 1-based bounds
+  ---
+  duration_ms: 1.385699
+  type: 'test'
+  ...
+# Subtest: V3.6 envelope mandatory; V15 raw array fails
+ok 5 - V3.6 envelope mandatory; V15 raw array fails
+  ---
+  duration_ms: 0.326243
+  type: 'test'
+  ...
+# Subtest: error display does not leak stack trace, SQL or tokens from server
+ok 6 - error display does not leak stack trace, SQL or tokens from server
+  ---
+  duration_ms: 0.752044
+  type: 'test'
+  ...
+# Subtest: HTTP error mapping is stable and generic
+ok 7 - HTTP error mapping is stable and generic
+  ---
+  duration_ms: 0.207588
+  type: 'test'
+  ...
+# Subtest: public routes allowed, protected routes denied absent session
+ok 8 - public routes allowed, protected routes denied absent session
+  ---
+  duration_ms: 1.348168
+  type: 'test'
+  ...
+# Subtest: verified session without permissions does not grant management access
+ok 9 - verified session without permissions does not grant management access
+  ---
+  duration_ms: 0.25639
+  type: 'test'
+  ...
+# Subtest: open redirect and dangerous path blocked
+ok 10 - open redirect and dangerous path blocked
+  ---
+  duration_ms: 0.440875
+  type: 'test'
+  ...
+# Subtest: anonymous GET has no auth and no CSRF
+ok 11 - anonymous GET has no auth and no CSRF
+  ---
+  duration_ms: 4.066917
+  type: 'test'
+  ...
+# Subtest: authenticated GET bearer is in memory only
+ok 12 - authenticated GET bearer is in memory only
+  ---
+  duration_ms: 0.617718
+  type: 'test'
+  ...
+# Subtest: unsafe write rejects when CSRF missing
+ok 13 - unsafe write rejects when CSRF missing
+  ---
+  duration_ms: 0.877862
+  type: 'test'
+  ...
+# Subtest: write requires valid CSRF
+ok 14 - write requires valid CSRF
+  ---
+  duration_ms: 0.273055
+  type: 'test'
+  ...
+# Subtest: external URL rejected before token attached
+ok 15 - external URL rejected before token attached
+  ---
+  duration_ms: 0.393781
+  type: 'test'
+  ...
+# Subtest: unsafe or unsupported method is rejected
+ok 16 - unsafe or unsupported method is rejected
+  ---
+  duration_ms: 0.289676
+  type: 'test'
+  ...
+# Subtest: malformed bearer and csrf rejected
+ok 17 - malformed bearer and csrf rejected
+  ---
+  duration_ms: 0.408824
+  type: 'test'
+  ...
+# Subtest: not signed in by default; never auto-restores V15 token
+ok 18 - not signed in by default; never auto-restores V15 token
+  ---
+  duration_ms: 1.243222
+  type: 'test'
+  ...
+# Subtest: invalid or malformed auth response rejected
+ok 19 - invalid or malformed auth response rejected
+  ---
+  duration_ms: 0.845325
+  type: 'test'
+  ...
+# Subtest: token alone cannot authorize UI
+ok 20 - token alone cannot authorize UI
+  ---
+  duration_ms: 0.45356
+  type: 'test'
+  ...
+# Subtest: self profile role is not permission grant
+ok 21 - self profile role is not permission grant
+  ---
+  duration_ms: 1.407754
+  type: 'test'
+  ...
+# Subtest: permissions only accepted after profile verification; fail closed
+ok 22 - permissions only accepted after profile verification; fail closed
+  ---
+  duration_ms: 0.661977
+  type: 'test'
+  ...
+# Subtest: CSRF only from verified server and clear on logout
+ok 23 - CSRF only from verified server and clear on logout
+  ---
+  duration_ms: 0.426542
+  type: 'test'
+  ...
+# Subtest: change listener subscribes and unsubscribes
+ok 24 - change listener subscribes and unsubscribes
+  ---
+  duration_ms: 0.481259
+  type: 'test'
+  ...
+# Subtest: cart read-only DTO from actual source shape
+ok 25 - cart read-only DTO from actual source shape
+  ---
+  duration_ms: 3.947384
+  type: 'test'
+  ...
+# Subtest: cart rejects missing data envelope
+ok 26 - cart rejects missing data envelope
+  ---
+  duration_ms: 3.549095
+  type: 'test'
+  ...
+# Subtest: cart cannot contain reservation assertion
+ok 27 - cart cannot contain reservation assertion
+  ---
+  duration_ms: 0.24767
+  type: 'test'
+  ...
+# Subtest: cart rejects duplicate variant IDs
+ok 28 - cart rejects duplicate variant IDs
+  ---
+  duration_ms: 3.540416
+  type: 'test'
+  ...
+# Subtest: cart rejects malformed quantity / price / availability
+ok 29 - cart rejects malformed quantity / price / availability
+  ---
+  duration_ms: 1.386206
+  type: 'test'
+  ...
+# Subtest: cart rejects unsafe or overlimit ids
+ok 30 - cart rejects unsafe or overlimit ids
+  ---
+  duration_ms: 0.30505
+  type: 'test'
+  ...
+# Subtest: empty cart is a valid non-reserving read
+ok 31 - empty cart is a valid non-reserving read
+  ---
+  duration_ms: 0.364035
+  type: 'test'
+  ...
+# Subtest: public category safe pagination and parent filter
+ok 32 - public category safe pagination and parent filter
+  ---
+  duration_ms: 1.544635
+  type: 'test'
+  ...
+# Subtest: reject invalid page, size, and id in category request
+ok 33 - reject invalid page, size, and id in category request
+  ---
+  duration_ms: 1.477912
+  type: 'test'
+  ...
+# Subtest: category parses data/meta page envelope only
+ok 34 - category parses data/meta page envelope only
+  ---
+  duration_ms: 0.21747
+  type: 'test'
+  ...
+# Subtest: public catalog propagates category filter safely
+ok 35 - public catalog propagates category filter safely
+  ---
+  duration_ms: 0.347615
+  type: 'test'
+  ...
+# Subtest: Sprint 2 has exactly 30 unique canonical method/path pairs
+ok 36 - Sprint 2 has exactly 30 unique canonical method/path pairs
+  ---
+  duration_ms: 1.201007
+  type: 'test'
+  ...
+# Subtest: backend source has precisely eight matching candidate controller routes
+ok 37 - backend source has precisely eight matching candidate controller routes
+  ---
+  duration_ms: 0.907742
+  type: 'test'
+  ...
+# Subtest: all S2 auth mutations are blocked even with session
+ok 38 - all S2 auth mutations are blocked even with session
+  ---
+  duration_ms: 0.371517
+  type: 'test'
+  ...
+# Subtest: all admin mutations and missing list endpoints are blocked
+ok 39 - all admin mutations and missing list endpoints are blocked
+  ---
+  duration_ms: 0.16361
+  type: 'test'
+  ...
+# Subtest: public candidate reads can be invoked without fake login
+ok 40 - public candidate reads can be invoked without fake login
+  ---
+  duration_ms: 0.118385
+  type: 'test'
+  ...
+# Subtest: SELF endpoints require verified auth and no spoofed boolean
+ok 41 - SELF endpoints require verified auth and no spoofed boolean
+  ---
+  duration_ms: 0.228503
+  type: 'test'
+  ...
+# Subtest: cart writers are denied even for verified session
+ok 42 - cart writers are denied even for verified session
+  ---
+  duration_ms: 0.354836
+  type: 'test'
+  ...
+# Subtest: unknown API ordinal fails closed
+ok 43 - unknown API ordinal fails closed
+  ---
+  duration_ms: 0.195322
+  type: 'test'
+  ...
+# Subtest: admin sections all backed by actual S2 contract numbers
+ok 44 - admin sections all backed by actual S2 contract numbers
+  ---
+  duration_ms: 0.412026
+  type: 'test'
+  ...
+# Subtest: notices do not represent blocked features as working
+ok 45 - notices do not represent blocked features as working
+  ---
+  duration_ms: 0.499412
+  type: 'test'
+  ...
+# Subtest: login accepts non-empty identity and bounded password
+ok 46 - login accepts non-empty identity and bounded password
+  ---
+  duration_ms: 2.902376
+  type: 'test'
+  ...
+# Subtest: login rejects empty identity/control chars
+ok 47 - login rejects empty identity/control chars
+  ---
+  duration_ms: 0.262468
+  type: 'test'
+  ...
+# Subtest: password length bounded and never logged
+ok 48 - password length bounded and never logged
+  ---
+  duration_ms: 0.138515
+  type: 'test'
+  ...
+# Subtest: register happy path
+ok 49 - register happy path
+  ---
+  duration_ms: 0.37295
+  type: 'test'
+  ...
+# Subtest: register rejects invalid username, email, name and mismatch
+ok 50 - register rejects invalid username, email, name and mismatch
+  ---
+  duration_ms: 0.280652
+  type: 'test'
+  ...
+# Subtest: forgot email validation independent of backend result
+ok 51 - forgot email validation independent of backend result
+  ---
+  duration_ms: 0.109754
+  type: 'test'
+  ...
+# Subtest: reset requires token, strong-enough length and confirmation
+ok 52 - reset requires token, strong-enough length and confirmation
+  ---
+  duration_ms: 0.169063
+  type: 'test'
+  ...
+# Subtest: profile validates Vietnamese fullName and optional phone
+ok 53 - profile validates Vietnamese fullName and optional phone
+  ---
+  duration_ms: 0.222802
+  type: 'test'
+  ...
+# Subtest: unsupported form rejected
+ok 54 - unsupported form rejected
+  ---
+  duration_ms: 0.633324
+  type: 'test'
+  ...
+# Subtest: reset requires no separate email field, token identifies request
+ok 55 - reset requires no separate email field, token identifies request
+  ---
+  duration_ms: 0.394625
+  type: 'test'
+  ...
+# Subtest: exactly 25 consecutive S3 endpoints 31..55
+ok 56 - exactly 25 consecutive S3 endpoints 31..55
+  ---
+  duration_ms: 2.702558
+  type: 'test'
+  ...
+# Subtest: source groups cover all S3 endpoint numbers exactly once
+ok 57 - source groups cover all S3 endpoint numbers exactly once
+  ---
+  duration_ms: 0.591012
+  type: 'test'
+  ...
+# Subtest: contract identity and paths match source checks for risk-critical APIs
+ok 58 - contract identity and paths match source checks for risk-critical APIs
+  ---
+  duration_ms: 0.340309
+  type: 'test'
+  ...
+# Subtest: every endpoint remains fail-closed regardless of method or role
+ok 59 - every endpoint remains fail-closed regardless of method or role
+  ---
+  duration_ms: 0.437922
+  type: 'test'
+  ...
+# Subtest: nonmutating POST preview / validate is not labeled writer
+ok 60 - nonmutating POST preview / validate is not labeled writer
+  ---
+  duration_ms: 0.212802
+  type: 'test'
+  ...
+# Subtest: reject unregistered api 30
+ok 61 - reject unregistered api 30
+  ---
+  duration_ms: 0.57036
+  type: 'test'
+  ...
+# Subtest: reject unregistered api 56
+ok 62 - reject unregistered api 56
+  ---
+  duration_ms: 0.379415
+  type: 'test'
+  ...
+# Subtest: reject unregistered api 0
+ok 63 - reject unregistered api 0
+  ---
+  duration_ms: 0.150562
+  type: 'test'
+  ...
+# Subtest: reject unregistered api 31.5
+ok 64 - reject unregistered api 31.5
+  ---
+  duration_ms: 0.691956
+  type: 'test'
+  ...
+# Subtest: reject unregistered api 31
+ok 65 - reject unregistered api 31
+  ---
+  duration_ms: 0.509835
+  type: 'test'
+  ...
+# Subtest: reject unregistered api null
+ok 66 - reject unregistered api null
+  ---
+  duration_ms: 0.294388
+  type: 'test'
+  ...
+# Subtest: reject unregistered api NaN
+ok 67 - reject unregistered api NaN
+  ---
+  duration_ms: 0.124674
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api 30
+ok 68 - no allow for malformed api 30
+  ---
+  duration_ms: 0.144704
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api 56
+ok 69 - no allow for malformed api 56
+  ---
+  duration_ms: 0.091594
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api 0
+ok 70 - no allow for malformed api 0
+  ---
+  duration_ms: 0.086184
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api 31.5
+ok 71 - no allow for malformed api 31.5
+  ---
+  duration_ms: 0.083338
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api 31
+ok 72 - no allow for malformed api 31
+  ---
+  duration_ms: 0.080483
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api null
+ok 73 - no allow for malformed api null
+  ---
+  duration_ms: 1.261682
+  type: 'test'
+  ...
+# Subtest: no allow for malformed api NaN
+ok 74 - no allow for malformed api NaN
+  ---
+  duration_ms: 0.11029
+  type: 'test'
+  ...
+# Subtest: registry row metadata is immutable
+ok 75 - registry row metadata is immutable
+  ---
+  duration_ms: 0.124325
+  type: 'test'
+  ...
+# Subtest: discount formatting positive/negative
+ok 76 - discount formatting positive/negative
+  ---
+  duration_ms: 3.049546
+  type: 'test'
+  ...
+# Subtest: positive IDs reject zero, negative, 000 prefix, exponent and unsafe
+ok 77 - positive IDs reject zero, negative, 000 prefix, exponent and unsafe
+  ---
+  duration_ms: 0.464987
+  type: 'test'
+  ...
+# Subtest: IMEI UI is formatting-only and rejects malformed inputs
+ok 78 - IMEI UI is formatting-only and rejects malformed inputs
+  ---
+  duration_ms: 0.407871
+  type: 'test'
+  ...
+# Subtest: discount draft does not imply validated eligible voucher
+ok 79 - discount draft does not imply validated eligible voucher
+  ---
+  duration_ms: 0.467942
+  type: 'test'
+  ...
+# Subtest: checkout note optional and bounded; control characters blocked
+ok 80 - checkout note optional and bounded; control characters blocked
+  ---
+  duration_ms: 0.60133
+  type: 'test'
+  ...
+# Subtest: POS draft strictly bounds variant ID and quantity
+ok 81 - POS draft strictly bounds variant ID and quantity
+  ---
+  duration_ms: 0.447751
+  type: 'test'
+  ...
+# Subtest: warehouse receipt reference and supplier cannot hold controls
+ok 82 - warehouse receipt reference and supplier cannot hold controls
+  ---
+  duration_ms: 0.282741
+  type: 'test'
+  ...
+# Subtest: supplier / IMEI drafts are local only
+ok 83 - supplier / IMEI drafts are local only
+  ---
+  duration_ms: 0.311694
+  type: 'test'
+  ...
+# Subtest: unknown kinds and malformed draft rejected
+ok 84 - unknown kinds and malformed draft rejected
+  ---
+  duration_ms: 1.150776
+  type: 'test'
+  ...
+# Subtest: errors objects are frozen for predictable UI
+ok 85 - errors objects are frozen for predictable UI
+  ---
+  duration_ms: 0.732784
+  type: 'test'
+  ...
+1..85
+# tests 85
+# suites 0
+# pass 85
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 352.997554

@@ -1,0 +1,20 @@
+# Danh sách cho rg --ignore-file .claudeignore; chạy từ gốc CODE0083.
+# Quyền Read của Claude Code nằm riêng trong .claude/settings.json.
+node_modules/
+dist/
+target/
+.git/
+.idea/
+.local/
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+.env
+.env.*
+!.env.example
+/config/backend.local.env*
+/tests/evidence/
+*.zip
