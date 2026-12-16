@@ -1,0 +1,19 @@
+
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=CyberPhoneDB;encrypt=true;trustServerCertificate=true
+spring.datasource.username=sa
+spring.datasource.password=REPLACE_WITH_YOUR_LOCAL_SQL_PASSWORD
+spring.profiles.active=dev
+
+cyberphone.jwt-secret-base64=REPLACE_WITH_GENERATED_BASE64_KEY
+cyberphone.jwt-ttl-minutes=60
+
+cyberphone.cors-origin=http://localhost:5173
+cyberphone.reset-demo-enabled=false
+cyberphone.reset-demo-origin=http://localhost:5173
+
+cyberphone.bank-name=NGAN HANG DEMO - KHONG CHUYEN TIEN
+cyberphone.bank-account=DEMO-NOT-PAYABLE
+cyberphone.bank-owner=CYBERPHONE DEMO - KHONG NHAN TIEN
+cyberphone.payment-qr-url=/payment-qr-demo.svg
+
+server.port=8080

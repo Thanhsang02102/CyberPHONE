@@ -1,0 +1,45 @@
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  config:
+    import: optional:file:./config/application-local.properties
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=CyberPhoneDB;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+
+cyberphone:
+  jwt-secret-base64: ${JWT_SECRET_BASE64:}
+  jwt-ttl-minutes: ${JWT_TTL_MINUTES:60}
+
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
+
+  reset-demo-enabled: ${RESET_DEMO_ENABLED:false}
+  reset-demo-origin: ${RESET_DEMO_ORIGIN:http://localhost:5173}
+
+  bank-name: ${BANK_NAME:NGAN HANG DEMO - KHONG CHUYEN TIEN}
+  bank-code: ${BANK_CODE:}
+  bank-account: ${BANK_ACCOUNT:DEMO-NOT-PAYABLE}
+  bank-owner: ${BANK_OWNER:CYBERPHONE DEMO - KHONG NHAN TIEN}
+  payment-qr-url: ${PAYMENT_QR_URL:/payment-qr-demo.svg}
+  sepay-webhook-secret: ${SEPAY_WEBHOOK_SECRET:}
+  sepay-payment-code-prefix: ${SEPAY_PAYMENT_CODE_PREFIX:CP}
+  catalog:
+    image-upload-dir: ${CATALOG_IMAGE_UPLOAD_DIR:../frontend/public/demo}
